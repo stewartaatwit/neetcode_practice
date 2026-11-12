@@ -97,6 +97,22 @@ class Solution4:
                 output.append(i)
                 
         return output
+    
+#Machine Learning
+
+class Solution5:
+    def get_minimizer(self, iterations: int, learning_rate: float, init: int) -> float:
+        # Objective function: f(x) = x^2
+        mini = init
+        # Derivative:         f'(x) = 2x
+        for i in range(iterations):
+            derivative = 2 * mini
+        # Update rule:        x = x - learning_rate * f'(x)
+            mini = mini - learning_rate * derivative
+        # Round final answer to 5 decimal places
+        return round(mini, 5)
+        
+
             
     
 
