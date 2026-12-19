@@ -52,3 +52,85 @@ public class Solution {
         bufferedWriter.close();
     }
 }
+
+
+class Result {
+
+    /*
+     * Complete the 'repeatedString' function below.
+     *
+     * The function is expected to return a LONG_INTEGER.
+     * The function accepts following parameters:
+     *  1. STRING s
+     *  2. LONG_INTEGER n
+     */
+
+    public static long repeatedString(String s, long n) {
+    // Write your code here
+    if (s.length()==0 || s== null){
+        return 0;
+    }
+    
+    if (s.length()==1){
+        if (s.equals("a")){
+            return n;
+        }
+        return 0;
+    }
+long a=0;
+
+//counting base as
+    for (int i =0; i < s.length();i++){
+        char c = s.charAt(i);
+        if (c == 'a'){
+            a++;
+        }
+    }
+    
+    System.out.print(a);
+   
+//check for remaining a's
+long remains = n % s.length();
+
+  //if there is no remains
+a =  ((n/s.length()) * a);
+    System.out.print(a);
+
+if (remains !=0){
+    for (int j =0; j< remains; j++){
+        char c = s.charAt(j);
+            if (c == 'a'){
+                a++;
+                    System.out.print(a);
+
+            }
+        }
+    }
+    
+  
+    
+    return a;
+    
+}
+
+}
+
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
+
+        String s = bufferedReader.readLine();
+
+        long n = Long.parseLong(bufferedReader.readLine().trim());
+
+        long result = Result.repeatedString(s, n);
+
+        bufferedWriter.write(String.valueOf(result));
+        bufferedWriter.newLine();
+
+        bufferedReader.close();
+        bufferedWriter.close();
+    }
+}
+
