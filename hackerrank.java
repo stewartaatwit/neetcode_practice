@@ -627,4 +627,60 @@ public class Solution {
     }
 }
 
+public class Solution {
+
+    // Complete the countTriplets function below.
+    static long countTriplets(List<Long> arr, long r) {
+        long triplets=0;
+        long frequency=1;
+        
+        HashMap <Long, Integer> aMap= new HashMap<>();
+        
+        int x=0;
+        for (Long n: arr){
+            if(!aMap.containsKey(n)){
+                
+                aMap.put(n, x);
+                x++;
+            }
+            else{
+                frequency++;
+                x++;
+            }
+        }
+        
+        for (int i =0; i< arr.size();i++){
+            for(int j=0; j< i+3; j++){
+                
+            }
+        }
+        
+        
+        
+        return triplets;
+    }
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
+
+        String[] nr = bufferedReader.readLine().replaceAll("\\s+$", "").split(" ");
+
+        int n = Integer.parseInt(nr[0]);
+
+        long r = Long.parseLong(nr[1]);
+
+        List<Long> arr = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+            .map(Long::parseLong)
+            .collect(toList());
+
+        long ans = countTriplets(arr, r);
+
+        bufferedWriter.write(String.valueOf(ans));
+        bufferedWriter.newLine();
+
+        bufferedReader.close();
+        bufferedWriter.close();
+    }
+}
 
