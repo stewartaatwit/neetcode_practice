@@ -651,6 +651,7 @@ public class Solution {
         
         for (int i =0; i< arr.size();i++){
             for(int j=0; j< i+3; j++){
+                //im so confused 
                 
             }
         }
