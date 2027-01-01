@@ -633,6 +633,8 @@ public class Solution {
     static long countTriplets(List<Long> arr, long r) {
         long triplets=0;
         long frequency=1;
+
+        HashMap<Long, Integer> bMap = new HashMap<>();
         
         HashMap <Long, Integer> aMap= new HashMap<>();
         
@@ -652,7 +654,7 @@ public class Solution {
         for (int i =0; i< arr.size();i++){
             for(int j=0; j< i+3; j++){
                 //im so confused 
-                
+
             }
         }
         
