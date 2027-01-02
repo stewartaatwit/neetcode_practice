@@ -750,3 +750,133 @@ public class Solution {
         bufferedReader.close();
     }
 }
+import java.io.*;
+import java.math.*;
+import java.security.*;
+import java.text.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import java.util.regex.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
+
+class Result {
+
+    /*
+     * Complete the 'maximumToys' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts following parameters:
+     *  1. INTEGER_ARRAY prices
+     *  2. INTEGER k
+     * 
+     * Greedy algorithm
+     */
+
+    public static int maximumToys(List<Integer> prices, int k) {
+    // Write your code here
+int max=0;
+int num = prices.size();
+
+for (int i =0; i< num;i++){
+  int min= prices.get(0);    
+  int minI=0;
+    for(int j=0; j< prices.size()-1;j++){
+       
+       if( min > prices.get(j+1)){
+                 min= prices.get(j+1);
+               minI = j+1;
+       }
+
+    }
+    if(min>k){
+        break;
+    }
+k -=prices.get(minI);
+    prices.remove(minI);
+    max++;
+    
+    
+    
+}
+
+
+return max;
+
+
+
+
+
+
+
+
+
+
+
+
+
+// [1 12 5 111 200 1000 10]
+
+// budget: 50
+// grab  element
+// subtract from the budget = 49
+// check iof the next price fits in 49>12= 
+// if it does, decrease budget= 37
+
+// [1 2 3 4]
+// 7
+// grab 1
+// subtract from 7-1=6
+// check against next element 6>2; 6-2
+// subtract 6-2=4
+// check against next element 4>3
+// take it in, subtrat 4-3=1
+
+
+// [60 10 23 14 19]
+// budget 100
+// grab 60
+// budget =40
+// grab 10
+// budget 
+
+// Rules
+
+// get the minimum 
+// incororpate and adjust budget
+// get the minimum againstadjust budget
+  
+//we dont care if the budget gets fulled completely
+
+
+
+    }
+
+}
+
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
+
+        String[] firstMultipleInput = bufferedReader.readLine().replaceAll("\\s+$", "").split(" ");
+
+        int n = Integer.parseInt(firstMultipleInput[0]);
+
+        int k = Integer.parseInt(firstMultipleInput[1]);
+
+        List<Integer> prices = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+            .map(Integer::parseInt)
+            .collect(toList());
+
+        int result = Result.maximumToys(prices, k);
+
+        bufferedWriter.write(String.valueOf(result));
+        bufferedWriter.newLine();
+
+        bufferedReader.close();
+        bufferedWriter.close();
+    }
+}
